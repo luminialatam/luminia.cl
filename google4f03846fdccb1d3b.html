@@ -1,0 +1,68 @@
+<style>#__framer-editorbar-container{display:none!important}</style>google-site-verification=grb3Sy9M38vOOaHEf4Y3_g-rouYJDiw-WLyVncq5fxs.html
+
+
+
+
+
+<!-- Injected Luminia Fixes Script v6 -->
+<script>
+(function() {
+    function enforceFixes() {
+        // Fix target=_blank for "Ver todos los Proyectos"
+        const projLinks = document.querySelectorAll('a');
+        projLinks.forEach(a => {
+            if (a.textContent.trim().toLowerCase().includes('ver todos los proyectos')) {
+                if (a.getAttribute('target') === '_blank') {
+                    a.removeAttribute('target');
+                }
+            }
+        });
+        
+        // Force replace main video ONLY in /proyectos/
+        if (window.location.pathname.includes('/proyectos')) {
+            const newVidSrc = 'https://res.cloudinary.com/dtae3fkzt/video/upload/v1777944127/luminia-reel-proyectos_p7zakq.mp4';
+            const posterSrc = 'https://res.cloudinary.com/dtae3fkzt/video/upload/v1777944127/luminia-reel-proyectos_p7zakq.jpg';
+            const showreel = document.getElementById('showreel');
+            if (showreel) {
+                const videos = showreel.querySelectorAll('video');
+                videos.forEach(v => {
+                    if (v.src !== newVidSrc) {
+                        v.src = newVidSrc;
+                        v.setAttribute('poster', posterSrc);
+                        v.load();
+                        v.play().catch(e => console.log('Auto-play blocked'));
+                    } else if (!v.hasAttribute('poster')) {
+                        v.setAttribute('poster', posterSrc);
+                    }
+                });
+            }
+        }
+        
+        // Hide Blog link
+        const allLinks = document.querySelectorAll('a');
+        allLinks.forEach(a => {
+            const txt = a.textContent.trim().toLowerCase();
+            if (txt === 'blog' || txt === 'ver fuente') {
+                const container = a.closest('[class*="-container"]');
+                if (container) {
+                    container.style.display = 'none';
+                } else {
+                    a.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            enforceFixes();
+            const observer = new MutationObserver(enforceFixes);
+            observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'target'] });
+        });
+    } else {
+        enforceFixes();
+        const observer = new MutationObserver(enforceFixes);
+        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'target'] });
+    }
+})();
+</script>

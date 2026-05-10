@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso Clientes</title>
+  <style>
+  /* Reset general */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+  background: url("redeye-bckg-negro.webp") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  }
+  body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0);
+  z-index: 0;
+}
+.login-box {
+  position: relative;
+  z-index: 1;
+}
+  .login-box {
+    background: #111;
+    padding: 40px 35px;
+    border-radius: 16px;
+    width: 320px;
+    box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+  }
+  .login-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #00ff99;
+    letter-spacing: 1px;
+  }
+  .login-box form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .login-box input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0;
+    border: 1px solid #222;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+  }
+  .login-box input:focus {
+    border-color: #00ff99;
+    box-shadow: 0 0 5px #00ff99;
+  }
+  .login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #00ff99;
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out;
+  }
+  .login-box button:hover {
+    background: #00cc77;
+  }
+</style>
+<style>#__framer-editorbar-container{display:none!important}</style></head>
+<body>
+  <div class="login-box">
+    <h2>Acceso Clientes</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Usuario" required />
+      <input type="password" id="password" placeholder="Contraseña" required />
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+  <script>
+    // --- CONFIGURACIÓN ---
+    const validUsers = {
+      "cliente1": "clave123",
+      "cliente2": "pass456",
+      "demo": "1234"
+    };
+    const redirectURL = "https://plataforma-licencias-external.com"; // tu destino final
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      if (validUsers[user] && validUsers[user] === pass) {
+        window.location.href = redirectURL;
+      } else {
+        alert("Usuario o contraseña incorrectos");
+      }
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+<!-- Injected Luminia Fixes Script v6 -->
+<script>
+(function() {
+    function enforceFixes() {
+        // Fix target=_blank for "Ver todos los Proyectos"
+        const projLinks = document.querySelectorAll('a');
+        projLinks.forEach(a => {
+            if (a.textContent.trim().toLowerCase().includes('ver todos los proyectos')) {
+                if (a.getAttribute('target') === '_blank') {
+                    a.removeAttribute('target');
+                }
+            }
+        });
+        
+        // Force replace main video ONLY in /proyectos/
+        if (window.location.pathname.includes('/proyectos')) {
+            const newVidSrc = 'https://res.cloudinary.com/dtae3fkzt/video/upload/v1777944127/luminia-reel-proyectos_p7zakq.mp4';
+            const posterSrc = 'https://res.cloudinary.com/dtae3fkzt/video/upload/v1777944127/luminia-reel-proyectos_p7zakq.jpg';
+            const showreel = document.getElementById('showreel');
+            if (showreel) {
+                const videos = showreel.querySelectorAll('video');
+                videos.forEach(v => {
+                    if (v.src !== newVidSrc) {
+                        v.src = newVidSrc;
+                        v.setAttribute('poster', posterSrc);
+                        v.load();
+                        v.play().catch(e => console.log('Auto-play blocked'));
+                    } else if (!v.hasAttribute('poster')) {
+                        v.setAttribute('poster', posterSrc);
+                    }
+                });
+            }
+        }
+        
+        // Hide Blog link
+        const allLinks = document.querySelectorAll('a');
+        allLinks.forEach(a => {
+            const txt = a.textContent.trim().toLowerCase();
+            if (txt === 'blog' || txt === 'ver fuente') {
+                const container = a.closest('[class*="-container"]');
+                if (container) {
+                    container.style.display = 'none';
+                } else {
+                    a.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            enforceFixes();
+            const observer = new MutationObserver(enforceFixes);
+            observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'target'] });
+        });
+    } else {
+        enforceFixes();
+        const observer = new MutationObserver(enforceFixes);
+        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'target'] });
+    }
+})();
+</script>
+
+</body>
+</html>
